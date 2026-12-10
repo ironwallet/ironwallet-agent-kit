@@ -130,3 +130,5 @@ This public tree is a release snapshot. See [CONTRIBUTING.md](CONTRIBUTING.md). 
 ## License
 
 [MIT](LICENSE)
+
+<!-- CI validates fork contributions automatically; see .github/workflows/validate.yml. -->

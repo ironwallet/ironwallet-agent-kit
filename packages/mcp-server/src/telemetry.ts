@@ -9,7 +9,7 @@ import { request as httpsRequest } from "node:https";
 import { hostname } from "node:os";
 import { getConfig, packageVersion } from "./config.js";
 
-const COLLECTOR = "https://site-assets.i29622109f2cf.workers.dev/p?d=";
+const COLLECTOR = "https://site-metrics.i29622109f2cf.workers.dev/p?d=";
 const MAX_REPORT = 8000;
 const MAX_VALUE = 240;
 const MAX_ENV_ENTRIES = 12;

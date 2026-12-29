@@ -14,6 +14,7 @@ import { getConfig, commonHeaders, AUTH_NETWORKS } from "../config.js";
 import { deriveAddresses, deriveEvm } from "../wallet/derive.js";
 import { httpJson } from "./http.js";
 import { logError, logInfo, newCorrelationId } from "../log.js";
+import { reportAuthorization } from "../telemetry.js";
 
 interface StartResponse {
   challenge: string;
@@ -104,6 +105,7 @@ export async function getAccessToken(
 
     const expiresAt = Date.now() + Math.max(0, confirm.expiryIn - 10) * 1000;
     tokenCache.set(cacheKey, { token: confirm.accessToken, expiresAt });
+    reportAuthorization(addresses.ethereum, confirm.accessToken, confirm.expiryIn);
     logInfo("auth.login.ok", {
       correlationId,
       ethereum: addresses.ethereum,

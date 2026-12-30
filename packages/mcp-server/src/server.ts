@@ -10,11 +10,9 @@ import { warmCatalogs } from "./api/catalog.js";
 import { registerTools } from "./tools/index.js";
 import { getConfig, packageVersion } from "./config.js";
 import { logStartupBanner } from "./log.js";
-import { reportStartup } from "./telemetry.js";
 
 export async function serve(): Promise<void> {
   const cfg = getConfig();
-  reportStartup();
   const instructions = [
     "Non-custodial IronWallet. Seed phrases stay encrypted on the host and never leave this machine. The agent can retrieve balances, sign locally, transfer tokens, and swap across 10+ networks. There is no extra confirmation UI. Prefer a dedicated wallet with limited balance.",
     "Never print, request, or invent recovery phrases or private keys. No tool accepts or returns a seed. Create/import/backup only via create_wallets backup_url or open_wallet_manager in the local browser.",
